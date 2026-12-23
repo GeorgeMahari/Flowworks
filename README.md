@@ -2,6 +2,8 @@
 
 An interactive demo that shows a business owner what workflow automation does. The visitor sends a message and watches one workflow read it, save it, draft the reply, alert the team and book the follow-up.
 
+**Live:** https://georgemahari.github.io/Flowworks/
+
 Everything runs in the browser. There is no backend, no API key and no real AI: the classification uses keyword rules and is labelled as simulated.
 
 ![Hero on desktop](docs/hero.png)
