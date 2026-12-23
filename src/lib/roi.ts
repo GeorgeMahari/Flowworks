@@ -20,3 +20,10 @@ const whole = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
 const cash = new Intl.NumberFormat('en-US', { style: 'currency', currency: roi.currency, maximumFractionDigits: 0 })
 export const formatNumber = (n: number) => whole.format(n)
 export const formatMoney = (n: number) => cash.format(n)
+
+/** The next round number (1, 2 or 5 times a power of ten), so the axis holds still while a slider moves. */
+export function niceCeiling(value: number): number {
+  if (value <= 0) return 1
+  const power = 10 ** Math.floor(Math.log10(value))
+  return ([1, 2, 5, 10].find((n) => n * power >= value) ?? 10) * power
+}

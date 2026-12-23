@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { intents, roi, simulator, steps, type IntentId } from '../content'
 import { classify } from './classify'
 import { addWorkingDays, compose, fill, workWeek } from './compose'
-import { calculate, clamp } from './roi'
+import { calculate, clamp, niceCeiling } from './roi'
 import { manualTotal, systemTotal } from './totals'
 import { wirePath } from './wire'
 
@@ -77,6 +77,7 @@ describe('numbers', () => {
     expect(r.moneyPerYear).toBeCloseTo(6912)
     expect(r.cumulative.at(-1)).toBeCloseTo(6912)
   })
+  it('rounds the axis up', () => expect([0, 100, 6912, 17000, 51000].map(niceCeiling)).toEqual([1, 100, 10000, 20000, 100000]))
   it('clamps typed values', () => {
     expect(clamp(NaN, 5, 10)).toBe(5)
     expect(clamp(99, 5, 10)).toBe(10)
