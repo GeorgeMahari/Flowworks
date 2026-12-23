@@ -19,6 +19,8 @@ async function load(path) {
 }
 
 export async function serve() {
+  // SITE=https://... checks a published site instead of the local build.
+  if (process.env.SITE) return { url: process.env.SITE, close: () => undefined }
   const server = createServer(async (request, response) => {
     let path = decodeURIComponent(new URL(request.url, 'http://x').pathname)
     path = path.startsWith(base) ? normalize(path.slice(base.length) || '.').replace(/\\/g, '/') : '../outside'
@@ -32,4 +34,3 @@ export async function serve() {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
   return { url: `http://127.0.0.1:${server.address().port}${base}`, close: () => { server.closeAllConnections(); server.close() } }
 }
-
