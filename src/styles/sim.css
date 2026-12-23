@@ -1,0 +1,37 @@
+/* Simulator board: packet reaches the port, outline turns blue, icon acts, tick prints. */
+@layer components {
+  /* Five wires of 28px; all six nodes get the same width. */
+  .sim-row { display: grid; grid-template-columns: calc((100% - 140px) / 6) repeat(5, calc((100% - 140px) / 6 + 28px)); }
+  .sim-row > li { display: flex; align-items: center; min-width: 0; }
+  .sim-node { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 14px; transition: border-color var(--dur-fast), box-shadow var(--dur-base), background-color var(--dur-fast); }
+  .sim-row .sim-node { flex: 1; min-width: 0; min-height: 118px; flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px; }
+  .sim-row .sim-node > .icon { position: absolute; top: 12px; right: 12px; }
+  .sim-node[data-state='idle'] { border-color: var(--c-rule); cursor: default; }
+  .sim-node[data-state='active'] { border-color: var(--c-current); box-shadow: 0 4px 0 -1px var(--c-wash); transition-delay: 350ms; }
+  .sim-node[aria-pressed='true'] { background: var(--c-wash); }
+  .sim-icon { display: grid; overflow: hidden; }
+  .sim-node[data-state='active'] .sim-icon { color: var(--c-current); animation: act-form 500ms 400ms var(--ease-out) both; }
+  .sim-node[data-step='classify'][data-state='active'] .sim-icon { animation: act-scan 900ms 400ms ease-in-out 2 both; }
+  .sim-node[data-step='crm'][data-state='active'] .sim-icon { animation-name: act-slot; }
+  .sim-node[data-step='email'][data-state='active'] .sim-icon { animation-name: act-open; }
+  .sim-node[data-step='chat'][data-state='active'] .sim-icon { animation-name: act-pop; }
+  .sim-node[data-step='followup'][data-state='active'] .sim-icon { animation-name: act-flip; }
+  @keyframes act-form { from { transform: translateY(-70%); } }
+  @keyframes act-scan { 0%, 100% { clip-path: inset(0); } 50% { clip-path: inset(0 0 75%); } }
+  @keyframes act-slot { from { transform: translateX(-90%); } }
+  @keyframes act-open { from { transform: scaleY(.3); } }
+  @keyframes act-pop { from { transform: scale(.4); } }
+  @keyframes act-flip { from { transform: perspective(80px) rotateX(-85deg); } }
+
+  .sim-wire { position: relative; flex: none; container-type: size; background: linear-gradient(var(--c-rule), var(--c-rule)) center / 100% 1.5px no-repeat; }
+  .sim-row .sim-wire { width: 28px; height: 12px; }
+  .sim-column .sim-wire { display: block; width: 12px; height: 24px; margin-left: 21px; background-size: 1.5px 100%; }
+  li[data-state='done'] > .sim-wire { background-image: linear-gradient(var(--c-ink), var(--c-ink)); }
+  .sim-wire::after { content: ''; position: absolute; width: 8px; height: 8px; border-radius: 9px; background: var(--c-current); opacity: 0; top: 2px; left: 2px; }
+  .sim-row li[data-state='active'] > .sim-wire::after { left: -4px; animation: go-x 400ms var(--ease-out) both; }
+  .sim-column li[data-state='active'] > .sim-wire::after { top: -4px; animation: go-y 400ms var(--ease-out) both; }
+  @keyframes go-x { from { opacity: 1; } to { opacity: 1; transform: translateX(100cqw); } }
+  @keyframes go-y { from { opacity: 1; } to { opacity: 1; transform: translateY(100cqh); } }
+  .sim-column [aria-pressed='true']:not(:last-child) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .book { animation: act-pop 500ms 500ms var(--ease-out) both; }
+}
