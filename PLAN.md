@@ -118,6 +118,6 @@ Work happens on `George`. The Pages workflow runs on push to `main`, so the site
 - The savings chart is a few HTML bars, so it is not split into its own chunk. The simulator is.
 - The simulator test is a Playwright script (`scripts/flow.mjs`) that also runs axe.
 
-## Before going live
-- Replace the placeholder contact link in `src/content.ts` (`contact.href`).
+## To publish a copy
+- Set your own contact link in `src/content.ts` (`contact.href`).
 - In the GitHub repository: Settings, Pages, Source: GitHub Actions.

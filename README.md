@@ -39,7 +39,7 @@ npm run dev
 | `npm run render:og` | Redraws `public/og.jpg` from the built page |
 
 ## Rebrand it
-1. Edit `src/content.ts`: name, colours, all texts, scenarios, prices, assumptions and contact link. **`contact.href` is a placeholder.**
+1. Edit `src/content.ts`: name, colours, all texts, scenarios, prices, assumptions and contact link. Set `contact.href` to your own profile.
 2. Replace `public/favicon.svg`.
 3. Run `npm run build`, then `npm run render:og`, then build again.
 

@@ -23,8 +23,8 @@ export const brand = {
 }
 
 export const contact = {
-  /** PLACEHOLDER: replace with your own Upwork profile link before going live. */
-  href: 'https://www.upwork.com/',
+  /** Where the contact buttons lead. */
+  href: 'https://www.upwork.com/freelancers/~01d0d1349f59ba15b8',
   label: 'Message me on Upwork',
   title: 'Which task should disappear first?',
   text: 'Describe one job your team repeats every week. You get back a plain answer: whether it can be automated, roughly how, and what it would save.',
