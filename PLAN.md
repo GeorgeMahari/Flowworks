@@ -89,7 +89,6 @@ scripts/                prerender, og-image, screenshots
 
 | Risk | Answer |
 |---|---|
-| **The `#` in this folder's name breaks Vite's dev server.** Tested: the build passes, but dev cannot load the source files | Rename the folder before step 1, e.g. `Flowworks` |
 | Hero canvas costs battery and Lighthouse points | Starts after first paint, stops off-screen and in hidden tabs, pixel ratio capped at 2 |
 | The simulator feels scripted | Output depends on the visitor's words; highlighted words show why |
 | Six panels on a 360px screen | Vertical timeline, one open result at a time |
@@ -114,7 +113,11 @@ The simulator comes first because it carries the page and is the riskiest part.
 
 Work happens on `George`. The Pages workflow runs on push to `main`, so the site goes live only when you ask for that merge.
 
-## Open questions
-1. Folder rename: is `Flowworks` fine?
-2. GitHub repository: please create an empty one (suggested name `Flowworks`) and send the URL. It also sets the site's base path.
-3. Contact button: which link, your Upwork profile URL, an email address, or both? Until then it is a marked placeholder in `content.ts`.
+## Changes made while building
+- The hero graph is SVG in the prerendered HTML, not a canvas. It is visible at first paint, and packets are added on top.
+- The savings chart is a few HTML bars, so it is not split into its own chunk. The simulator is.
+- The simulator test is a Playwright script (`scripts/flow.mjs`) that also runs axe.
+
+## Before going live
+- Replace the placeholder contact link in `src/content.ts` (`contact.href`).
+- In the GitHub repository: Settings, Pages, Source: GitHub Actions.

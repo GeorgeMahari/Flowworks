@@ -4,7 +4,7 @@
 **The page is a wiring diagram, and blue is the current.** Everything at rest is ink on cool paper. Blue appears only where work is flowing or where the visitor can start it: packets, the active node, the primary button, the current selection. When a run finishes, the current stops and the ink result stays. If something is blue and neither moves nor can be pressed or selected, it is a mistake.
 
 ## Colour
-Set in `src/content.ts` (`brand.colors`), exposed as CSS variables. Contrast measured against the ground it sits on.
+Set in `src/content.ts` (`brand.colors`), exposed as CSS variables. In Tailwind classes `current` is called `signal` (`text-signal`), because `text-current` already means `currentColor`. Contrast measured against the ground it sits on.
 
 | Token | Value | Use | Contrast |
 |---|---|---|---|
